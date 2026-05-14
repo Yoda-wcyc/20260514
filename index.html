@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yoda 市場分析 | 2026-05-14</title>
+<style>
+  :root {
+    --fs: 13px;
+    --bg: #080b10; --surface: #0d1118; --surface2: #121820;
+    --border: #1c2330; --text: #b8c8d8; --dim: #405060;
+    --accent: #00c8f0; --green: #00c896; --red: #ff3d5a;
+    --yellow: #f0c040; --orange: #ff8040;
+    --fb: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif;
+    --fm: 'SF Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:var(--fm);font-size:var(--fs);line-height:1.65;transition:background .2s,color .2s;}
+
+  /* ── 按鈕列 ── */
+  .fc{position:fixed;top:14px;right:14px;z-index:999;display:flex;gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:3px;}
+  .fb{padding:4px 10px;font-size:11px;font-family:var(--fm);background:transparent;border:none;color:var(--dim);cursor:pointer;border-radius:3px;transition:all .15s;}
+  .fb:hover{color:var(--text);background:var(--surface2);}
+  .fb.on{color:var(--accent);background:rgba(0,200,240,.15);}
+
+  /* ── 頁首 ── */
+  .hdr{padding:26px 40px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-end;background:linear-gradient(180deg,var(--surface) 0%,var(--bg) 100%);flex-wrap:wrap;gap:12px;}
+  .hdr-lbl{font-size:calc(var(--fs)*.77);letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-bottom:5px;}
+  .hdr-title{font-family:var(--fb);font-size:calc(var(--fs)*3);font-weight:900;color:var(--text);line-height:1;}
+  .hdr-title span{color:var(--accent);}
+  .hdr-r{text-align:right;}
+  .hdr-date{font-family:var(--fb);font-size:calc(var(--fs)*1.8);font-weight:900;color:var(--accent);}
+  .hdr-meta{font-size:calc(var(--fs)*.85);color:var(--dim);margin-top:3px;}
+
+  /* ── 版面 ── */
+  .wrap{max-width:1200px;margin:0 auto;padding:22px 40px 64px;}
+  .sec{margin-bottom:34px;}
+  .sec-lbl{font-size:calc(var(--fs)*.77);letter-spacing:.4em;text-transform:uppercase;color:var(--dim);margin-bottom:10px;padding-bottom:5px;border-bottom:1px solid var(--border);}
+
+  /* ── 警示橫幅 ── */
+  .alert{display:flex;gap:14px;align-items:flex-start;background:rgba(255,61,90,.07);border:1px solid rgba(255,61,90,.28);border-left:3px solid var(--red);padding:12px 18px;margin-bottom:22px;animation:pulse 3s infinite;}
+  @keyframes pulse{0%,100%{border-left-color:var(--red)}50%{border-left-color:rgba(255,61,90,.3)}}
+  .alert-tag{font-size:calc(var(--fs)*.77);letter-spacing:.3em;color:var(--red);text-transform:uppercase;white-space:nowrap;margin-top:1px;}
+  .alert-txt{font-family:var(--fb);color:var(--text);line-height:1.6;}
+  .alert-txt strong{font-weight:700;color:var(--text);filter:brightness(1.3);}
+
+  /* ── 格線 ── */
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+  .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);}
+
+  /* ── 卡片 ── */
+  .card{background:var(--surface);padding:17px 19px;}
+  .card.clk{cursor:pointer;transition:background .12s;}
+  .card.clk:hover{background:var(--surface2);}
+  .c-lbl{font-size:calc(var(--fs)*.77);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;}
+  .arr{transition:transform .2s;}
+  .card.open .arr{transform:rotate(180deg);}
+  .c-val{font-family:var(--fb);font-size:calc(var(--fs)*2.1);font-weight:900;line-height:1;margin-bottom:4px;}
+  .c-val.gr{color:var(--green);}.c-val.rd{color:var(--red);}.c-val.ye{color:var(--yellow);}.c-val.ac{color:var(--accent);}
+  .c-sub{font-size:calc(var(--fs)*.85);color:var(--dim);margin-top:3px;line-height:1.5;}
+  .c-tr{font-size:calc(var(--fs)*.85);margin-top:5px;}
+  .c-tr.up{color:var(--green);}.c-tr.dn{color:var(--red);}.c-tr.wn{color:var(--yellow);}.c-tr.fl{color:var(--dim);}
+
+  /* ── 標籤 ── */
+  .sit{display:inline-block;padding:4px 11px;font-family:var(--fb);font-size:calc(var(--fs)*1.05);font-weight:700;border-radius:3px;margin-bottom:7px;}
+  .sit-ok{background:rgba(0,200,150,.12);color:var(--green);border:1px solid rgba(0,200,150,.3);}
+  .sit-wn{background:rgba(240,192,64,.12);color:var(--yellow);border:1px solid rgba(240,192,64,.3);}
+  .badge-on{display:inline-block;padding:3px 10px;font-size:calc(var(--fs)*.85);letter-spacing:.12em;text-transform:uppercase;border-radius:2px;background:rgba(0,200,150,.12);color:var(--green);border:1px solid rgba(0,200,150,.3);}
+
+  /* ── 展開面板 ── */
+  .det{display:none;background:var(--surface2);border-top:1px solid var(--border);padding:15px 17px;animation:sd .17s ease;grid-column:1/-1;}
+  .det.open{display:block;}
+  @keyframes sd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .det-sub{font-size:calc(var(--fs)*.77);letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-bottom:9px;margin-top:14px;}
+  .det-sub:first-child{margin-top:0;}
+  .def-box{background:rgba(0,200,150,.05);border:1px solid rgba(0,200,150,.15);padding:10px 14px;margin-bottom:12px;font-family:var(--fb);color:var(--text);line-height:1.8;font-size:calc(var(--fs)*.92);}
+
+  /* ── 表格 ── */
+  .tbl{width:100%;border-collapse:collapse;font-size:calc(var(--fs)*.92);}
+  .tbl th{padding:6px 9px;font-size:calc(var(--fs)*.77);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;}
+  .tbl th.c{text-align:center;}
+  .tbl td{padding:6px 9px;border-bottom:1px solid var(--border);font-family:var(--fm);}
+  .tbl td.c{text-align:center;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl tr.hl td{background:rgba(0,200,150,.07);font-weight:600;}
+  .cr{color:var(--red);}.cg{color:var(--green);}.cy{color:var(--yellow);}.cd{color:var(--dim);}.cw{color:var(--text);font-weight:600;}
+
+  /* ── 情緒敘述 ── */
+  .emo-box{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--yellow);padding:16px 20px;}
+  .emo-box-title{font-size:calc(var(--fs)*.77);letter-spacing:.3em;text-transform:uppercase;color:var(--yellow);margin-bottom:10px;}
+  .emo-text{font-family:var(--fb);font-size:calc(var(--fs)*.95);font-weight:300;color:var(--text);line-height:1.85;}
+  .emo-text strong{font-weight:700;}
+  .emo-text em{color:var(--yellow);font-style:normal;}
+
+  /* ── 資金方向 ── */
+  .sm-g{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+  .sm-c{background:var(--surface);padding:17px 19px;cursor:pointer;transition:background .12s;}
+  .sm-c:hover{background:var(--surface2);}
+  .sm-lbl{font-size:calc(var(--fs)*.77);letter-spacing:.28em;text-transform:uppercase;margin-bottom:7px;display:flex;justify-content:space-between;}
+  .sm-c.now .sm-lbl{color:var(--green);}.sm-c.nxt .sm-lbl{color:var(--yellow);}
+  .sm-val{font-family:var(--fb);font-size:calc(var(--fs)*1.1);font-weight:700;color:var(--text);line-height:1.5;}
+  .sm-note{font-size:calc(var(--fs)*.85);color:var(--dim);margin-top:6px;}
+  .sm-det{display:none;background:var(--surface2);border-top:1px solid var(--border);padding:12px 15px;animation:sd .17s ease;}
+  .sm-det.open{display:block;}
+  .sm-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:calc(var(--fs)*.92);}
+  .sm-row:last-child{border-bottom:none;}
+  .sm-row .n{color:var(--dim);}
+
+  /* ── 板塊四象限 ── */
+  .sec4{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);}
+  .sc{background:var(--surface);}
+  .sc-hdr{padding:9px 12px;font-size:calc(var(--fs)*.77);letter-spacing:.25em;text-transform:uppercase;border-bottom:1px solid var(--border);}
+  .sc.s .sc-hdr{color:var(--green);background:rgba(0,200,150,.06);}
+  .sc.w .sc-hdr{color:var(--yellow);background:rgba(240,192,64,.06);}
+  .sc.tw .sc-hdr{color:var(--orange);background:rgba(255,140,64,.06);}
+  .sc.x .sc-hdr{color:var(--red);background:rgba(255,61,90,.06);}
+  .sc-item{padding:8px 12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+  .sc-item:last-child{border-bottom:none;}
+  .sc-tk{font-size:calc(var(--fs)*.92);font-weight:600;color:var(--text);}
+  .sc-rk{font-size:calc(var(--fs)*.82);}
+  .sc.s .sc-rk{color:var(--green);}.sc.w .sc-rk{color:var(--yellow);}.sc.tw .sc-rk{color:var(--orange);}.sc.x .sc-rk{color:var(--red);}
+
+  /* ── 廣度格 ── */
+  .bc{background:var(--surface);padding:14px 16px;}
+  .bc-lbl{font-size:calc(var(--fs)*.77);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:5px;}
+  .bc-val{font-family:var(--fb);font-size:calc(var(--fs)*2.1);font-weight:900;line-height:1;}
+  .bc-tr{font-size:calc(var(--fs)*.85);margin-top:4px;}
+
+  /* ── Gamma ── */
+  .pbar{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);padding:10px 17px;margin-bottom:10px;}
+  .pbi .pbl{font-size:calc(var(--fs)*.77);letter-spacing:.22em;text-transform:uppercase;color:var(--dim);}
+  .pbi .pbv{font-family:var(--fb);font-size:calc(var(--fs)*1.5);font-weight:900;margin-top:2px;}
+  .gtbl{width:100%;border-collapse:collapse;margin-bottom:12px;}
+  .gtbl th{padding:7px 12px;font-size:calc(var(--fs)*.77);letter-spacing:.25em;text-transform:uppercase;color:var(--dim);text-align:left;border-bottom:1px solid var(--border);background:var(--surface);}
+  .gtbl td{padding:9px 12px;border-bottom:1px solid var(--border);font-size:calc(var(--fs)*.92);background:var(--surface);}
+  .gtbl tr:last-child td{border-bottom:none;}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:middle;}
+  .d-r{background:var(--red);}.d-o{background:var(--orange);}.d-w{background:var(--dim);}.d-g{background:var(--green);}.d-b{background:var(--accent);}
+  .gq{color:var(--text);font-weight:600;}.gn{color:var(--accent);}.go{color:var(--dim);font-size:calc(var(--fs)*.85);}
+
+  .g-mech{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);padding:12px 16px;margin-bottom:10px;}
+  .g-mech.yel{border-left-color:var(--yellow);}
+  .g-mech-title{font-size:calc(var(--fs)*.77);letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+  .g-mech.yel .g-mech-title{color:var(--yellow);}
+  .g-mech-txt{font-family:var(--fb);font-size:calc(var(--fs)*.88);font-weight:300;color:var(--text);line-height:1.8;}
+  .g-mech-txt strong{font-weight:600;}
+  .g-mech-txt em{color:var(--yellow);font-style:normal;}
+
+  /* ── 研判 ── */
+  .syn{background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--accent);padding:26px 30px;margin-bottom:30px;}
+  .syn-title{font-size:calc(var(--fs)*.77);letter-spacing:.4em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;}
+  .syn-blk{margin-bottom:20px;}
+  .syn-blk:last-child{margin-bottom:0;}
+  .syn-h{font-size:calc(var(--fs)*.77);letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-bottom:7px;padding-bottom:5px;border-bottom:1px solid var(--border);}
+  .syn-txt{font-family:var(--fb);font-size:calc(var(--fs)*1.0);font-weight:300;color:var(--text);line-height:1.85;}
+  .syn-txt strong{font-weight:700;}
+  .syn-txt em{color:var(--yellow);font-style:normal;}
+  .pin{padding:14px 16px;background:rgba(0,200,240,.05);border:1px solid rgba(0,200,240,.2);border-radius:3px;margin-top:16px;}
+  .pin p{font-family:var(--fm);font-size:calc(var(--fs)*.92);padding:4px 0;color:var(--text);}
+  .pin p+p{margin-top:6px;}
+  .pin span{color:var(--accent);font-weight:600;}
+
+  /* ── 缺口 ── */
+  .miss{background:rgba(240,192,64,.05);border:1px solid rgba(240,192,64,.22);border-left:3px solid var(--yellow);padding:12px 18px;margin-bottom:30px;}
+  .miss-title{font-size:calc(var(--fs)*.77);letter-spacing:.3em;text-transform:uppercase;color:var(--yellow);margin-bottom:8px;}
+  .miss-item{font-size:calc(var(--fs)*.85);color:var(--dim);padding:2px 0;}
+  .miss-item::before{content:'⚠ ';color:var(--yellow);}
+
+  /* ── 頁尾 ── */
+  .ftr{border-top:1px solid var(--border);padding:16px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .ftr .disc{font-size:calc(var(--fs)*.77);color:var(--dim);}
+  .ftr .brand{font-family:var(--fb);font-size:calc(var(--fs)*.92);font-weight:900;letter-spacing:.2em;color:var(--dim);text-transform:uppercase;}
+
+  /* ── 淺色主題覆蓋 ── */
+  body.light .tbl tr.hl td{background:rgba(0,130,100,.08);}
+  body.light .def-box{background:rgba(0,130,100,.06);border-color:rgba(0,130,100,.2);}
+  body.light .alert{background:rgba(180,0,30,.05);}
+  body.light .badge-on{background:rgba(0,130,80,.1);border-color:rgba(0,130,80,.3);}
+  body.light .sit-ok{background:rgba(0,120,80,.1);border-color:rgba(0,120,80,.3);}
+  body.light .sit-wn{background:rgba(140,100,0,.1);border-color:rgba(140,100,0,.3);}
+</style>
+</head>
+<body>
+
+<!-- 按鈕列 -->
+<div class="fc">
+  <button class="fb" onclick="setFS('small')">小</button>
+  <button class="fb on" id="fs-normal" onclick="setFS('normal')">中</button>
+  <button class="fb" onclick="setFS('large')">大</button>
+  <button class="fb" style="margin-left:4px;border-left:1px solid var(--border);padding-left:10px;" onclick="setTheme('dark')" id="btn-dark">深</button>
+  <button class="fb" onclick="setTheme('light')" id="btn-light">淺</button>
+</div>
+
+<!-- 頁首 -->
+<div class="hdr">
+  <div>
+    <div class="hdr-lbl">Yoda × Claude</div>
+    <div class="hdr-title">Yoda <span>市場分析</span></div>
+  </div>
+  <div class="hdr-r">
+    <div class="hdr-date">2026 / 05 / 14</div>
+    <div class="hdr-meta">QQQ $714.71（+1.06%）｜ SPY +0.56% / RSP -0.44%｜ NQ 29,583 ｜ 換算係數 41.39</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- 警示 -->
+<div class="alert">
+  <div class="alert-tag">🔴 警示</div>
+  <div class="alert-txt">
+    <strong>P/C Ratio 0.20</strong> 創本框架歷史新低，看多擁擠程度達極端峰值。<strong>DRAM +6.32%</strong>（REL20 +52.17%）記憶體週期爆發，CIBR（REL5 +6.94%）外溢超越上游 SOXX。QQQ-RSP Rank 差距 <strong>47</strong>（廣度集中度指標）歷史新高。
+  </div>
+</div>
+
+<!-- ── 核心指標 ── -->
+<div class="sec">
+  <div class="sec-lbl">核心指標（點擊展開細節）</div>
+  <div style="display:grid;gap:1px;background:var(--border);">
+    <div class="g3">
+
+      <!-- 情境 -->
+      <div class="card clk" id="cSit" onclick="tog('dSit','cSit')">
+        <div class="c-lbl">情緒情境判定 <span class="arr">▼</span></div>
+        <div class="sit sit-ok">持續有利</div>
+        <div class="c-sub">VIX 17.88↓ ｜ MOVE 70.23↓ ｜ HY OAS 2.82%<br>US2Y 3.979% ｜ US10Y 4.469%（首次實際數據）</div>
+        <div class="c-tr up">▲ Risk-on 正常模式，殖利率曲線正常（+49bps）</div>
+      </div>
+
+      <!-- 過熱 -->
+      <div class="card clk" id="cTrg" onclick="tog('dTrg','cTrg')">
+        <div class="c-lbl">情緒過熱觸發（六項）<span class="arr">▼</span></div>
+        <div class="c-val rd">1 / 6</div>
+        <div class="c-sub">P/C 0.20🔴 ｜ VIX+MOVE🟢 ｜ HY OAS 2.82%🟢 ｜ VX🟢<br>市場寬度🟢（50/41/51/45%）｜ 投機熱度🟡（DXYZ確認，MEME升溫）</div>
+        <div class="c-tr wn">△ VX倒掛今日確認 🟢（Contango），P/C 0.20 為唯一確認觸發項</div>
+      </div>
+
+      <!-- Risk-on -->
+      <div class="card clk" id="cRsk" onclick="tog('dRsk','cRsk')">
+        <div class="c-lbl">Risk-on / Risk-off <span class="arr">▼</span></div>
+        <div style="margin:7px 0 9px;"><span class="badge-on" style="font-size:calc(var(--fs)*.92);padding:4px 11px;">RISK-ON 結構維持</span></div>
+        <div class="c-sub">SPMO Rank90 REL5+2.16% ｜ SPHB REL5轉負（短線休息）<br>SOFR-IORB = -0.05%（🟡 邊際緊縮，SOFR已修正為3.60%）</div>
+        <div class="c-tr fl">→ SPLV/SPHD 雙負確認防禦弱，Risk-on 架構完整</div>
+      </div>
+    </div>
+
+    <!-- 展開：情境 -->
+    <div class="det" id="dSit">
+      <div class="det-sub">情境說明 + 五項指標歷史 + 市場模式</div>
+      <div class="def-box">
+        <strong style="color:var(--yellow);">四種市場模式：</strong><br>
+        <strong style="color:var(--green);">Risk-on 正常</strong>：HY OAS↓/平 + US2Y穩 + US10Y溫和 + VIX↓<br>
+        <strong style="color:var(--red);">雙殺</strong>：四項同升<br>
+        <strong style="color:var(--orange);">衰退定價</strong>：HY OAS↑ + US2Y↓ + US10Y↓ + VIX↑<br>
+        <strong style="color:var(--yellow);">通膨警示</strong>：HY OAS平 + US2Y↑ + US10Y↑ + VIX低<br><br>
+        今日：<strong style="color:var(--green);">Risk-on 正常</strong> — HY OAS 2.82% 小幅上行但未擴張，US2Y 3.979% 穩定，10Y-2Y = +0.49% 正常正斜率，VIX 微降。
+      </div>
+      <table class="tbl">
+        <thead><tr><th>日期</th><th class="c">VIX</th><th class="c">MOVE</th><th class="c">HY OAS</th><th class="c">US2Y</th><th class="c">US10Y</th><th class="c">P/C</th><th class="c">VX1-VX2</th><th class="c">情境</th></tr></thead>
+        <tbody>
+          <tr><td>5/9</td><td class="c cd">17.18</td><td class="c cg">67.25</td><td class="c cy">2.79%</td><td class="c cd">—</td><td class="c cd">—</td><td class="c cr">0.42</td><td class="c cd">—</td><td class="c cg">持續有利</td></tr>
+          <tr><td>5/12</td><td class="c cy">18.37↑</td><td class="c cd">70.70↑</td><td class="c cy">2.81%↑</td><td class="c cd">—</td><td class="c cd">—</td><td class="c cr">0.26</td><td class="c cd">—</td><td class="c cy">持續有利（警示升溫）</td></tr>
+          <tr><td>5/13</td><td class="c cg">17.98↓</td><td class="c cd">71.16↑</td><td class="c cg">2.79%</td><td class="c cd">—</td><td class="c cd">—</td><td class="c cr">0.23</td><td class="c cd">—</td><td class="c cy">持續有利（警示升溫）</td></tr>
+          <tr class="hl"><td>5/14 ◀</td><td class="c cg">17.88↓</td><td class="c cg">70.23↓</td><td class="c cy">2.82%↑</td><td class="c cg">3.979%</td><td class="c cg">4.469%</td><td class="c cr">0.20🔴</td><td class="c cg">20.81/20.85🟢</td><td class="c cg">持續有利</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 展開：過熱六項 -->
+    <div class="det" id="dTrg">
+      <div class="det-sub">情緒過熱六項定義</div>
+      <div class="def-box">
+        ① <strong>VIX+MOVE</strong>：VIX&lt;15 且 MOVE&lt;80 = 🔴；僅一項 = 🟡<br>
+        ② <strong>P/C Ratio</strong> &lt; 0.50<br>
+        ③ <strong>HY OAS</strong> &lt; 2.8%<br>
+        ④ <strong>VX倒掛</strong>：VX1 &gt; VX2（Backwardation）<br>
+        ⑤ <strong>市場寬度</strong>：NDTW / S5TW / NDFI / S5FI 四項全部 &gt; 80%（另記錄趨勢）<br>
+        ⑥ <strong>投機熱度</strong>：MEME / MJ / DXYZ，REL5 + REL20 雙維度判讀
+      </div>
+      <table class="tbl" style="margin-bottom:14px;">
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th class="c">①VIX+MOVE</th>
+            <th class="c">②P/C&lt;0.50</th>
+            <th class="c">③HY OAS&lt;2.8%</th>
+            <th class="c">④VX倒掛</th>
+            <th class="c">⑤市場寬度</th>
+            <th class="c">⑥投機熱度</th>
+            <th class="c">觸發</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>5/12</td><td class="c cd">🟢</td><td class="c cr">0.26🔴</td><td class="c cy">2.81%🟡</td><td class="c cd">—</td><td class="c cd">—</td><td class="c cd">—</td><td class="c cy">1/3（已知）</td></tr>
+          <tr><td>5/13</td><td class="c cd">🟢</td><td class="c cr">0.23🔴</td><td class="c cr">2.79%🔴</td><td class="c cd">—</td><td class="c cd">—</td><td class="c cd">—</td><td class="c cy">2/3（已知）</td></tr>
+          <tr class="hl"><td>5/14 ◀</td><td class="c cg">17.88/70.23🟢</td><td class="c cr">0.20🔴</td><td class="c cg">2.82%🟢</td><td class="c cg">20.81&lt;20.85🟢</td><td class="c cg">50/41/51/45%🟢</td><td class="c cy">DXYZ🔴 MEME🟡 MJ🟢 → 🟡觀察</td><td class="c cr">1/6（確認）</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 市場寬度趨勢 -->
+      <div class="det-sub">⑤ 市場寬度四項 + 趨勢（首次記錄，次期起開始比對）</div>
+      <table class="tbl" style="margin-bottom:14px;">
+        <thead><tr><th>日期</th><th class="c">NQ_20MA%</th><th class="c">SP_20MA%</th><th class="c">NQ_50MA%</th><th class="c">SP_50MA%</th><th class="c">趨勢狀態</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td>5/14 ◀（基準期）</td><td class="c cy">50.5%</td><td class="c cy">41.2%</td><td class="c cy">51.5%</td><td class="c cy">45.5%</td><td class="c cd">基準，次期起比對方向</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 投機熱度三股 -->
+      <div class="det-sub">⑥ 投機熱度：MEME / MJ / DXYZ</div>
+      <table class="tbl" style="margin-bottom:10px;">
+        <thead><tr><th>標的</th><th>代表</th><th class="c">1D%</th><th class="c">Rank</th><th class="c">REL5</th><th class="c">REL20</th><th class="c">個股狀態</th></tr></thead>
+        <tbody>
+          <tr><td><strong style="color:var(--red);">DXYZ</strong></td><td class="cd">極端投機先行</td><td class="c cr">-2.30%</td><td class="c cr">99</td><td class="c cr">+26.75%</td><td class="c cr">+69.47%</td><td class="c cr">🔴 確認（REL5&gt;10% 且 REL20&gt;15%）</td></tr>
+          <tr><td><strong style="color:var(--yellow);">MEME</strong></td><td class="cd">迷因股 ETF</td><td class="c cg">+3.93%</td><td class="c cy">95</td><td class="c cg">+5.02%</td><td class="c cy">+14.93%</td><td class="c cy">🟡 升溫（REL5&gt;5% 且 REL20&gt;5%）</td></tr>
+          <tr><td>MJ</td><td class="cd">大麻</td><td class="c cd">+0.04%</td><td class="c cd">36</td><td class="c cr">-7.34%</td><td class="c cr">-3.83%</td><td class="c cg">🟢 冷淡</td></tr>
+          <tr><td colspan="7" style="padding:7px 9px;font-family:var(--fb);font-size:calc(var(--fs)*.85);color:var(--dim);">
+            觸發標準：🔴 確認 = REL5&gt;+10% 且 REL20&gt;+15% ｜ 🟡 升溫 = REL5&gt;+5% 且 REL20&gt;+5%<br>
+            複合訊號：≥2/3 達「確認」= 🔴觸發 ｜ ≥2/3 達「升溫」(含確認) = 🟡觀察<br>
+            今日：1/3確認（DXYZ）+ 1/3升溫（MEME）= <strong style="color:var(--yellow);">🟡 整體觀察（未達觸發門檻）</strong>
+          </td></tr>
+        </tbody>
+      </table>
+
+      <!-- 槓桿ETF流向 -->
+      <div class="det-sub">附加觀察：槓桿 ETF 5日淨流向（QLD / TQQQ / SOXL）</div>
+      <table class="tbl">
+        <thead><tr><th>ETF</th><th>槓桿</th><th class="c">5日淨流向</th><th class="c">1月淨流向</th><th class="c">方向</th></tr></thead>
+        <tbody>
+          <tr><td>QLD</td><td class="cd">2x QQQ</td><td class="c cr">-79M</td><td class="c cg">+640M</td><td class="c cr">↓</td></tr>
+          <tr><td>TQQQ</td><td class="cd">3x QQQ</td><td class="c cr">-1.38B</td><td class="c cr">-5.79B</td><td class="c cr">↓</td></tr>
+          <tr><td>SOXL</td><td class="cd">3x SOX</td><td class="c cr">-2.03B</td><td class="c cr">-6.31B</td><td class="c cr">↓</td></tr>
+          <tr><td colspan="5" style="padding:7px 9px;font-family:var(--fb);font-size:calc(var(--fs)*.85);color:var(--green);">
+            🟢 3/3 流出 = 槓桿退潮。指數漲但槓桿 ETF 淨流出，代表行情由機構/衍生品驅動，散戶並未大舉追高。此為較健康的多頭結構（非散戶追入末段的形態）。
+          </td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 展開：Risk-on -->
+    <div class="det" id="dRsk">
+      <div class="det-sub">流動性 + Factors + Growth 明細</div>
+      <table class="tbl" style="margin-bottom:12px;">
+        <thead><tr><th>日期</th><th class="c">SOFR</th><th class="c">IORB</th><th class="c">利差</th><th class="c">燈號</th></tr></thead>
+        <tbody>
+          <tr><td>5/13</td><td class="c cd">3.60%</td><td class="c cd">3.65%</td><td class="c cd">-0.05%</td><td class="c cy">🟡 邊際緊縮</td></tr>
+          <tr class="hl"><td>5/14 ◀</td><td class="c cd">3.60%</td><td class="c cd">3.65%</td><td class="c cd">-0.05%</td><td class="c cy">🟡 邊際緊縮（持平）</td></tr>
+        </tbody>
+      </table>
+      <table class="tbl">
+        <thead><tr><th>因子</th><th>說明</th><th>Rank</th><th>REL5</th><th>REL20</th><th>判讀</th></tr></thead>
+        <tbody>
+          <tr><td><strong>SPMO</strong></td><td class="cd">動量</td><td class="cg">90</td><td class="cg">+2.16%</td><td class="cg">+9.52%</td><td class="cg">▲ 短中同步強 ✅</td></tr>
+          <tr><td><strong>SPHB</strong></td><td class="cd">高Beta</td><td class="cg">87</td><td class="cr">-1.66%</td><td class="cg">+3.18%</td><td class="cy">△ 短線降溫，中期仍正</td></tr>
+          <tr><td>SPHQ</td><td class="cd">品質</td><td class="cd">55</td><td class="cr">-1.49%</td><td class="cr">-2.30%</td><td class="cd">→ 中性偏弱</td></tr>
+          <tr><td>SPLV</td><td class="cd">低波動</td><td class="cr">15</td><td class="cr">-2.00%</td><td class="cr">-7.73%</td><td class="cg">▼ 雙負 = Risk-on ✅</td></tr>
+          <tr><td>SPHD</td><td class="cd">高股息</td><td class="cr">20</td><td class="cr">-2.22%</td><td class="cr">-5.77%</td><td class="cg">▼ 雙負 = Risk-on ✅</td></tr>
+          <tr><td colspan="6" style="padding:7px 9px;font-family:var(--fb);font-size:calc(var(--fs)*.85);color:var(--green);text-align:center;">成長股：IVW Rank78 REL5+1.03% ｜ IWO REL5轉負 → 大型成長優於小型 → Risk-on 維持</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ── 情緒敘述 ── -->
+<div class="sec">
+  <div class="sec-lbl">情緒環境綜合判讀</div>
+  <div class="emo-box">
+    <div class="emo-box-title">五項指標綜合敘述（VIX + MOVE + HY OAS + US2Y + US10Y）</div>
+    <div class="emo-text">
+      今日為本框架首次取得 US2Y 與 US10Y 及 VX1/VX2 的完整數據。<strong>VIX 17.88、MOVE 70.23</strong> 雙雙微降，股債市場波動率均溫和改善，以新框架的合併條件（雙低才觸發）檢視，兩者均未達門檻。HY OAS 2.82% 微升，恰好高於 2.8% 閾值，不觸發。<strong>US2Y 3.979%、US10Y 4.469%</strong>，10Y-2Y 利差 +0.49%，殖利率曲線正常正斜率。<strong>VX1 20.81 小於 VX2 20.85</strong>，Contango 正常結構，倒掛未觸發。<br><br>
+      整體情境屬 <strong>「Risk-on 正常」</strong>模式。當前最核心矛盾是：<em>P/C Ratio 0.20 為本框架最低值，看多情緒極端擁擠；但六項過熱指標中僅 1/6 確認觸發（P/C），槓桿 ETF 淨流向顯示 3/3 流出——指數創高但散戶並未大舉追入槓桿多頭，行情由機構與衍生品驅動，結構上比想像中健康。</em>這個「P/C 極端 + 槓桿退潮」的並存組合，是本次最值得關注的分歧訊號。
+    </div>
+  </div>
+</div>
+
+<!-- ── 資金方向 ── -->
+<div class="sec-lbl">資金方向（點擊展開）</div>
+<div class="sm-g" style="margin-bottom:34px;">
+  <div>
+    <div class="sm-c now" onclick="tSM('smN','aN')">
+      <div class="sm-lbl">▶ 目前最聰明的錢在 <span id="aN">▼</span></div>
+      <div class="sm-val">記憶體 / 半導體（DRAM / SOXX）<br>→ 網路安全（CIBR）外溢確認</div>
+      <div class="sm-note">CIBR REL5 +6.94% 超越上游 SOXX，外溢動能在網路安全層加速</div>
+    </div>
+    <div class="sm-det" id="smN">
+      <div class="sm-row"><span class="n">DRAM</span><span class="cg">Rank98 ｜ REL5 +10.88% ｜ REL20 +52.17% ✅ 全場最強</span></div>
+      <div class="sm-row"><span class="n">SOXX</span><span class="cg">Rank96 ｜ REL5 +3.07% ｜ REL20 +25.41%</span></div>
+      <div class="sm-row"><span class="n">SMH</span><span class="cg">Rank95 ｜ REL5 +2.97% ｜ REL20 +20.32%</span></div>
+      <div class="sm-row"><span class="n">CHAT（AI應用）</span><span class="cg">Rank92 ｜ REL5 +2.00% ｜ REL20 +15.02%</span></div>
+      <div class="sm-row"><span class="n">CIBR（外溢確認）</span><span class="cg">REL5 +6.94%（超越SOXX本身）✅</span></div>
+      <div class="sm-row"><span class="n">RSPT vs XLK</span><span class="cg">等權Rank96 ≥ 市值Rank80 → 科技廣度健康 ✅</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="sm-c nxt" onclick="tSM('smX','aX')">
+      <div class="sm-lbl">◎ 下一個潛在接棒者 <span id="aX">▼</span></div>
+      <div class="sm-val">CIBR（網路安全）✅ 外溢確認<br>COPX（銅礦）✅ REL20 剛轉正 ｜ QCLN / TAN 今日突強</div>
+      <div class="sm-note">觀察：CIBR REL5 連三日守 >3%，Rank 突破 90</div>
+    </div>
+    <div class="sm-det" id="smX">
+      <div class="sm-row"><span class="n">CIBR 網路安全</span><span class="cg">REL5 +6.94% ｜ REL20 +11.51% ✅ 最強外溢</span></div>
+      <div class="sm-row"><span class="n">COPX 銅礦</span><span class="cg">REL5 +8.82% ｜ REL20 +0.72% ✅ REL20 首度轉正</span></div>
+      <div class="sm-row"><span class="n">QCLN 潔淨能源</span><span class="cy">Rank86 ｜ REL5 +2.69% ｜ REL20 +14.04%（今日突強）</span></div>
+      <div class="sm-row"><span class="n">TAN 太陽能</span><span class="cy">Rank70 ｜ REL5 +4.37% ｜ REL20 +9.29%</span></div>
+      <div class="sm-row"><span class="n">UFO 太空</span><span class="cy">Rank88 ｜ REL5 +5.79% ｜ REL20 +1.92%</span></div>
+      <div class="sm-row"><span class="n">確認條件</span><span class="cy">CIBR Rank突破90 ｜ QCLN/TAN 明日 REL5 維持正值且量能擴大</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 板塊四象限 ── -->
+<div class="sec-lbl">板塊強弱對位（四欄）</div>
+<div class="sec4" style="margin-bottom:34px;">
+  <div class="sc s">
+    <div class="sc-hdr">▲ 強勢（持倉區）</div>
+    <div class="sc-item"><span class="sc-tk">DRAM</span><span class="sc-rk">Rank98 / REL20 +52%</span></div>
+    <div class="sc-item"><span class="sc-tk">SOXX</span><span class="sc-rk">Rank96 / REL20 +25%</span></div>
+    <div class="sc-item"><span class="sc-tk">RSPT（等權）</span><span class="sc-rk">Rank96 / REL20 +12%</span></div>
+    <div class="sc-item"><span class="sc-tk">CHAT</span><span class="sc-rk">Rank92 / REL20 +15%</span></div>
+    <div class="sc-item"><span class="sc-tk">QTEC</span><span class="sc-rk">Rank87 / REL20 +16%</span></div>
+    <div class="sc-item"><span class="sc-tk">SPMO</span><span class="sc-rk">Rank90 / REL20 +10%</span></div>
+    <div class="sc-item"><span class="sc-tk">DRIV</span><span class="sc-rk">Rank87 / REL20 +13%</span></div>
+    <div class="sc-item"><span class="sc-tk">MEME</span><span class="sc-rk">Rank95 / 投機升溫🟡</span></div>
+  </div>
+  <div class="sc w">
+    <div class="sc-hdr">◎ 轉強（觀察進場）</div>
+    <div class="sc-item"><span class="sc-tk">CIBR ✅</span><span class="sc-rk">REL5 +6.94% 外溢確認</span></div>
+    <div class="sc-item"><span class="sc-tk">COPX ✅</span><span class="sc-rk">REL20 +0.72% 剛轉正</span></div>
+    <div class="sc-item"><span class="sc-tk">QCLN</span><span class="sc-rk">REL5 +2.69% 今日突強</span></div>
+    <div class="sc-item"><span class="sc-tk">TAN</span><span class="sc-rk">REL5 +4.37% 同步</span></div>
+    <div class="sc-item"><span class="sc-tk">UFO</span><span class="sc-rk">Rank88 / REL5 +5.79%</span></div>
+    <div class="sc-item"><span class="sc-tk">IHF</span><span class="sc-rk">REL5 +5.02% / REL20 +10%</span></div>
+  </div>
+  <div class="sc tw">
+    <div class="sc-hdr">△ 轉弱（警示觀察）</div>
+    <div class="sc-item"><span class="sc-tk">SPHB</span><span class="sc-rk">REL5 -1.66% 短線降溫</span></div>
+    <div class="sc-item"><span class="sc-tk">IGV（軟體）</span><span class="sc-rk">REL5 -0.27% 硬強軟弱</span></div>
+    <div class="sc-item"><span class="sc-tk">SKYY（雲端）</span><span class="sc-rk">REL5 -4.24% 切換點</span></div>
+    <div class="sc-item"><span class="sc-tk">BLOK</span><span class="sc-rk">REL5 -3.73% 降溫</span></div>
+    <div class="sc-item"><span class="sc-tk">IWO（小型成長）</span><span class="sc-rk">REL5 轉負</span></div>
+    <div class="sc-item"><span class="sc-tk">GDX</span><span class="sc-rk">REL5 +2.94%，REL20 -7.63%</span></div>
+  </div>
+  <div class="sc x">
+    <div class="sc-hdr">▼ 弱勢（出清區）</div>
+    <div class="sc-item"><span class="sc-tk">RSPD（等權消費）</span><span class="sc-rk">Rank0 / REL20 -14%</span></div>
+    <div class="sc-item"><span class="sc-tk">XLF</span><span class="sc-rk">Rank21 / -1.14%</span></div>
+    <div class="sc-item"><span class="sc-tk">XLU</span><span class="sc-rk">Rank26 / -1.15%</span></div>
+    <div class="sc-item"><span class="sc-tk">IHI（醫療設備）</span><span class="sc-rk">Rank1 / REL20 -17%</span></div>
+    <div class="sc-item"><span class="sc-tk">NLR（核能）</span><span class="sc-rk">-2.50% / REL5 -9.77%</span></div>
+    <div class="sc-item"><span class="sc-tk">SHLD</span><span class="sc-rk">Rank16 / REL20 -21%</span></div>
+  </div>
+</div>
+
+<!-- ── 廣度 ── -->
+<div class="sec-lbl">市場廣度</div>
+<div class="g4" style="margin-bottom:8px;">
+  <div class="bc"><div class="bc-lbl">全市場 REL5 > 0%</div><div class="bc-val cr">32%</div><div class="bc-tr dn">▼ 前值34%，持續收縮</div></div>
+  <div class="bc"><div class="bc-lbl">全市場 REL20 > 0%</div><div class="bc-val ye">39%</div><div class="bc-tr up">▲ 前值35%，中線持續改善</div></div>
+  <div class="bc"><div class="bc-lbl">RSP vs SPY 差距</div><div class="bc-val cr">-1.00%</div><div class="bc-tr dn">▼ 昨+0.06%，今急轉惡化</div></div>
+  <div class="bc"><div class="bc-lbl">QQQ-RSP Rank 差距</div><div class="bc-val ye">47</div><div class="bc-tr dn">▼ 歷史新高（廣度集中度因子）</div></div>
+</div>
+<div style="background:rgba(240,192,64,.06);border:1px solid rgba(240,192,64,.22);padding:10px 15px;margin-bottom:34px;font-family:var(--fb);color:var(--text);font-size:calc(var(--fs)*.92);line-height:1.65;">
+  ⚠️ REL5>0%（32%）低於 REL20>0%（39%），差距 7 個百分點，科技貢獻 68% 的 REL5 正值。QQQ-RSP 差距 47 歷史新高。<strong>利多條件：REL20>0% 從 27% 升至 39%，中線動能未衰退；市場寬度四項（50/41/51/45%）遠低於 80%，若資金外溢廣度有上行空間。利空確認：SOXX Rank 三日內跌破 90，或 REL5>0% 持續低於 30%。</strong>
+</div>
+
+<!-- ── Gamma ── -->
+<div class="sec-lbl">Gamma 防線（6/18 到期，4 巫日）</div>
+<div class="pbar">
+  <div class="pbi"><div class="pbl">現價</div><div class="pbv ac">QQQ $714.71 ｜ NQ 29,583</div></div>
+  <div class="pbi"><div class="pbl">Max Pain</div><div class="pbv ye">$640（連三日持平）</div></div>
+  <div class="pbi"><div class="pbl">換算係數</div><div class="pbv ac">41.39</div></div>
+  <div class="pbi"><div class="pbl">距 Max Pain</div><div class="pbv cr">-10.5%</div></div>
+  <div class="pbi"><div class="pbl">到期剩餘</div><div class="pbv cd">~35 天（重力弱期）</div></div>
+</div>
+<table class="gtbl">
+  <thead><tr><th>層級</th><th>QQQ（OI依據）</th><th>NQ1!（×41.39）</th><th>OI 依據</th></tr></thead>
+  <tbody>
+    <tr><td><span class="dot d-r"></span>正 Gamma 極值（天花板 / 嘎空觸發）</td><td class="gq">$800</td><td class="gn">33,112</td><td class="go">Call OI ~22,624（截圖，最大單點）</td></tr>
+    <tr><td><span class="dot d-o"></span>壓力線</td><td class="gq">$750</td><td class="gn">31,043</td><td class="go">Call OI ~14,233（次密集帶）</td></tr>
+    <tr><td><span class="dot d-w"></span>平衡線（Max Pain）</td><td class="gq">$640</td><td class="gn">26,490</td><td class="go">Max Pain $640（截圖確認）</td></tr>
+    <tr><td><span class="dot d-g"></span>支撐線</td><td class="gq">$660–670</td><td class="gn">27,317–27,731</td><td class="go">Put OI 次密集帶（截圖讀取）</td></tr>
+    <tr><td><span class="dot d-b"></span>負 Gamma 極值（地板 / 加速下跌觸發）</td><td class="gq">$595–600</td><td class="gn">24,628–24,834</td><td class="go">Put OI 最大單點（截圖讀取）</td></tr>
+  </tbody>
+</table>
+<div class="g-mech" style="margin-bottom:10px;">
+  <div class="g-mech-title">做市商行為機制</div>
+  <div class="g-mech-txt">
+    現價 $714.71 位於 <strong>平衡線（$640）與正Gamma極值（$800）之間的上半段</strong>，做市商的 delta 對沖行為在此區間偏向中性至輕微買入，對市場有微弱的正向支撐。<br><br>
+    <strong>往上：</strong>突破壓力線 $750，Call delta 集中釋放，做市商需大量買入標的對沖；若進一步突破正Gamma極值 $800，嘎空效應全面啟動，多方動能急劇加速。現價距 $800 仍有 +12% 空間，天花板尚未被觸及。<br>
+    <strong>往下：</strong>跌破支撐線 $670，Put delta 大量觸發，做市商賣出對沖，形成加速下行；跌穿負Gamma極值 $595-600，進入負Gamma區，市場自我強化下跌。向下的第一個真實支撐是 <em>$670，而非 Max Pain $640</em>。
+  </div>
+</div>
+<div class="g-mech yel" style="margin-bottom:10px;">
+  <div class="g-mech-title">Max Pain 重力場</div>
+  <div class="g-mech-txt">
+    現價 $714.71 距 Max Pain $640 偏離 +10.5%，偏離程度極大。<strong>重力場機制：越接近到期日，市場力學越傾向把價格拉回 Max Pain，因為此點是讓最多選擇權歸零的位置，做市商和機構有隱性動機維持在此附近。</strong><br><br>
+    今日距 6/18 到期日約 <strong>35 天</strong>，屬於重力效應相對弱的階段，市場可長期偏離 Max Pain，無需過度擔憂。<em>關鍵時間節點：</em>距到期日進入 15 天（約 6/3 後），重力場明顯加強；進入最後一週（6/11 後），偏離越大回拉力道越猛烈。若 Max Pain 繼續每週上移 +$5，6/18 時 Max Pain 可能達 $655-665，逐步縮小偏離。
+  </div>
+</div>
+<div style="background:rgba(0,200,150,.04);border:1px solid rgba(0,200,150,.15);padding:10px 15px;margin-bottom:34px;font-size:calc(var(--fs)*.85);color:var(--dim);">
+  Max Pain 歷史：5/4 $620 → 5/6 $625 → 5/7–5/8 $630 → 5/9 $635 → 5/12–5/14 $640（連三日持平）｜ 換算係數：5/13 41.08 → 5/14 41.39
+</div>
+
+<!-- ── 完整研判 ── -->
+<div class="sec-lbl">執行官綜述 × 完整研判</div>
+<div class="syn">
+  <div class="syn-title">完整研判報告｜2026-05-14 ｜ Yoda × Claude</div>
+
+  <div class="syn-blk">
+    <div class="syn-h">一、今日三個核心事實</div>
+    <div class="syn-txt">
+      <strong>事實一：P/C Ratio 0.20 歷史最低，但六項過熱框架確認觸發僅 1/6。</strong>P/C 從 0.23 進一步降至 0.20，看多情緒極端擁擠。然而，今日取得完整實際數據後：VX1 20.81 < VX2 20.85（Contango，不觸發）；HY OAS 2.82% 剛好高於 2.8%（不觸發）；市場寬度四項（50.5 / 41.2 / 51.5 / 45.5%）全低於 80%（不觸發）；槓桿 ETF 5日淨流向三者均為負（不觸發）。已確認觸發僅 P/C，計 1/6。<br><br>
+      <strong>事實二：DRAM +6.32%，CIBR REL5 超越上游 SOXX，外溢鏈加速。</strong>DRAM REL20 +52.17%，外溢路徑 DRAM → SOXX（+3.07%）→ CHAT（+2.00%）→ CIBR（+6.94%）清晰。CIBR 今日強度超越上游主引擎，為本框架首次觀察到的現象，若明後兩日持續，CIBR 從「外溢候選」升格為「新主線確認」。潔淨能源（QCLN/TAN）與銅礦（COPX REL20首度轉正）同日突強，多個潛在接棒訊號出現。<br><br>
+      <strong>事實三：槓桿 ETF 5日淨流出（QLD -79M / TQQQ -1.38B / SOXL -2.03B），指數漲但散戶不追。</strong>三者同步流出代表行情由機構與衍生品驅動，而非散戶追高末段。這是一個「結構更健康」的多頭形態——歷史上散戶大規模湧入槓桿 ETF 才是真正的警示訊號，目前尚未出現。
+    </div>
+  </div>
+
+  <div class="syn-blk">
+    <div class="syn-h">二、資金面研判</div>
+    <div class="syn-txt">
+      SOFR-IORB 利差維持 -0.05%（邊際緊縮黃燈，前期錯誤已修正），流動性無進一步惡化。殖利率曲線正常正斜率（+49bps），US2Y/US10Y 首次確認，排除衰退定價或雙殺模式。Risk-on 因子結構維持：SPMO Rank90 短中期同步強，SPLV/SPHD 雙弱確認防禦不受青睞。SPHB REL5 -1.66% 屬短線休息，中期 REL20 +3.18% 仍正，<em>若 SPHB 中期 REL20 轉負，需升格為 Risk-off 早期預警。</em>
+    </div>
+  </div>
+
+  <div class="syn-blk">
+    <div class="syn-h">三、板塊面研判</div>
+    <div class="syn-txt">
+      科技板塊等權（RSPT Rank96）遠高於市值（XLK Rank80），廣度健康，非少數巨頭撐場。硬體鏈（DRAM→SOXX→CHAT→CIBR）動能清晰；軟體（IGV REL5 -0.27%）與雲端（SKYY REL5 -4.24%）短線疲態，「硬強軟弱」格局持續，外溢效應集中於網路安全層。今日亮點：QCLN/TAN 同步突強，COPX REL20 首度轉正，「潔淨能源 + 工業金屬」雙線轉強值得追蹤，明日 REL5 是確認關鍵。NLR（核能）REL5 -9.77%，急跌中，勿久留。
+    </div>
+  </div>
+
+  <div class="syn-blk">
+    <div class="syn-h">四、廣度面研判（雙向陳述）</div>
+    <div class="syn-txt">
+      <strong>廣度收縮事實：</strong>REL5>0%（32%）低於 REL20>0%（39%），差距 7 個百分點；RSP vs SPY -1.00%；QQQ-RSP Rank 差距 47 創新高。若持續三日以上廣度轉弱逐步確認。<br><br>
+      <strong>利多延續條件：</strong>市場寬度四項（50/41/51/45%）遠低於 80%，廣義市場尚未過熱，外溢空間仍在。REL20>0% 持續上升（27%→39%），中線動能未衰退。Gamma 面，現價在 Max Pain（$640）與正Gamma極值（$800）之間，做市商對沖偏向中性，距天花板 +12%，結構上無強制下行壓力。
+    </div>
+  </div>
+
+  <div class="syn-blk">
+    <div class="syn-h">五、操作方向總結</div>
+    <div class="syn-txt">
+      <strong>目前最聰明的錢在：</strong>DRAM（記憶體週期爆發）→ SOXX/SMH（半導體主引擎）→ CIBR（網路安全外溢加速，REL5 超越上游）。<br><br>
+      <strong>下一個潛在接棒者：</strong>CIBR/HACK，觀察條件：REL5 連三日守 >3%，Rank 突破 90。備選 QCLN/TAN：明日 REL5 維持正值且量能擴大；COPX：REL20 繼續上升 + Rank 突破 75。<br><br>
+      <strong>四個操作警示：</strong>① P/C = 0.20 歷史極端，Put Spread 繼續持有，對 Rank≥98 標的（DRAM）考慮分批獲利或加保護；② QQQ-RSP差距 47（廣度集中度），非科技倉位持續迴避；③ NLR（核能）REL5 -9.77%，急跌，勿久留；④ IGV/SKYY REL5 雙負，若明日無法回正，外溢被阻斷於 CIBR 層，「硬強軟弱」持續確認。
+    </div>
+  </div>
+
+  <div class="pin">
+    <p>📌 <span>目前最聰明的錢在：</span>DRAM → SOXX/SMH → CIBR（網路安全外溢，REL5 超越上游）</p>
+    <p>🔍 <span>下一個潛在接棒者：</span>CIBR/HACK，觀察：REL5 連三日守 >3%，Rank 突破 90。備選：QCLN/TAN（明日 REL5 維持且量能擴）。</p>
+  </div>
+</div>
+
+<!-- 數據缺口 -->
+<div class="miss">
+  <div class="miss-title">本期數據缺口清單</div>
+  <div class="miss-item">Market Structure 工作表 Rank/REL — 本次顯示 Loading，Broad 與 Sector 的 Rank/REL 沿用歷史記錄補充</div>
+</div>
+
+</div>
+
+<div class="ftr">
+  <div class="disc">本報告僅供研究參考，不構成任何投資建議。</div>
+  <div class="brand">Yoda × Claude｜Microstructure Report</div>
+</div>
+
+<script>
+const fsMap={small:'11px',normal:'13px',large:'16px'};
+const themes={
+  dark:{
+    '--bg':'#080b10','--surface':'#0d1118','--surface2':'#121820',
+    '--border':'#1c2330','--text':'#b8c8d8','--dim':'#405060',
+    '--accent':'#00c8f0','--green':'#00c896','--red':'#ff3d5a',
+    '--yellow':'#f0c040','--orange':'#ff8040'
+  },
+  light:{
+    '--bg':'#f2f5f9','--surface':'#ffffff','--surface2':'#e8eef5',
+    '--border':'#ccd6e2','--text':'#1a2535','--dim':'#6080a0',
+    '--accent':'#0070a0','--green':'#006e4a','--red':'#c00030',
+    '--yellow':'#7a5500','--orange':'#a03800'
+  }
+};
+function setFS(s){
+  document.documentElement.style.setProperty('--fs',fsMap[s]);
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('fs-'+s)?.classList.add('on');
+  // 保留 theme 按鈕狀態
+  const cur=document.body.classList.contains('light')?'light':'dark';
+  document.getElementById('btn-'+cur)?.classList.add('on');
+}
+function setTheme(t){
+  const r=document.documentElement;
+  Object.entries(themes[t]).forEach(([k,v])=>r.style.setProperty(k,v));
+  document.body.classList.toggle('light',t==='light');
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('btn-'+t)?.classList.add('on');
+  // 保留 fs 按鈕狀態
+  const fs=r.style.getPropertyValue('--fs')||'13px';
+  const fsKey=Object.entries(fsMap).find(([,v])=>v===fs)?.[0]||'normal';
+  document.getElementById('fs-'+fsKey)?.classList.add('on');
+}
+function tog(pid,cid){
+  const p=document.getElementById(pid),c=document.getElementById(cid),was=p.classList.contains('open');
+  document.querySelectorAll('.det').forEach(x=>x.classList.remove('open'));
+  document.querySelectorAll('.card.clk').forEach(x=>x.classList.remove('open'));
+  if(!was){p.classList.add('open');c.classList.add('open');}
+}
+function tSM(pid,aid){
+  const p=document.getElementById(pid),a=document.getElementById(aid),was=p.classList.contains('open');
+  document.querySelectorAll('.sm-det').forEach(x=>x.classList.remove('open'));
+  document.querySelectorAll('[id^="aN"],[id^="aX"]').forEach(x=>x.style.transform='');
+  if(!was){p.classList.add('open');if(a)a.style.transform='rotate(180deg)';}
+}
+// 預設深色按鈕亮起
+document.getElementById('btn-dark').classList.add('on');
+document.getElementById('fs-normal').classList.add('on');
+</script>
+</body>
+</html>
